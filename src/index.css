@@ -1,6 +1,17 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&family=Roboto:wght@400;700&display=swap');
 @import 'tailwindcss';
 
+@theme {
+  --font-sans: 'Roboto', Arial, sans-serif;
+  --font-display: 'Poppins', Arial, sans-serif;
+  --color-ink: #191919;
+}
+
 @layer base {
+  body {
+    color: var(--color-ink);
+  }
+
   html {
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
