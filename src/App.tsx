@@ -115,14 +115,18 @@ function Header({ path }: { path: string }) {
 
 function Home() {
   const [imageFailed, setImageFailed] = useState(false);
-  const [introFinished, setIntroFinished] = useState(false);
+  const [logoTurn, setLogoTurn] = useState(false);
   const [logoReady, setLogoReady] = useState(false);
-  const showLogo = introFinished && logoReady;
+  const [paused, setPaused] = useState(
+    () => window.matchMedia("(prefers-reduced-motion: reduce)").matches,
+  );
+  const showLogo = logoTurn && logoReady;
 
   useEffect(() => {
-    const timer = window.setTimeout(() => setIntroFinished(true), 5000);
-    return () => window.clearTimeout(timer);
-  }, []);
+    if (!logoReady || paused) return;
+    const timer = window.setInterval(() => setLogoTurn((current) => !current), 5000);
+    return () => window.clearInterval(timer);
+  }, [logoReady, paused]);
 
   return (
     <>
@@ -151,6 +155,18 @@ function Home() {
             className={`col-start-1 row-start-1 h-auto w-full ${showLogo ? "" : "invisible"}`}
           />
         </div>
+        {logoReady && (
+          <button
+            type="button"
+            aria-label={paused ? "Play homepage rotation" : "Pause homepage rotation"}
+            className={`${hitArea} absolute right-6 bottom-2 rounded-full bg-ink text-white`}
+            onClick={() => setPaused((current) => !current)}
+          >
+            <svg aria-hidden="true" viewBox="0 0 24 24" className="size-5 fill-current">
+              <path d={paused ? "M9 5v14l11-7z" : "M8 5h3v14H8zm5 0h3v14h-3z"} />
+            </svg>
+          </button>
+        )}
       </main>
     </>
   );
