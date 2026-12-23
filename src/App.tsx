@@ -51,7 +51,7 @@ function Header({ path }: { path: string }) {
         aria-current={path === "/" ? "page" : undefined}
         className="inline-flex min-h-11 items-center font-display text-[clamp(1.25rem,calc(1.178rem+0.36vw),1.5rem)] leading-none font-extrabold"
       >
-        SURA AGENCY®
+        {path === "/" ? "SURA STUDIO®" : "SURA AGENCY®"}
       </a>
       <div className="-mr-2.5 flex items-center">
         <a
@@ -215,7 +215,7 @@ export default function App() {
       <footer style={{ "--figma-make-local-effect-type": "INNER_SHADOW", boxShadow: "rgba(0, 0, 0, 0.25) 0px 4px 4px 0px, rgba(0, 0, 0, 0.25) 0px 4px 4px 0px inset", fontFamily: "Geist", fontWeight: 600, lineHeight: "18px", fontSize: "12px" } as CSSProperties}
         className={`relative mt-auto px-[clamp(1.5rem,2.41vw,2rem)] pt-6 pb-4 text-center font-display text-sm leading-5 font-semibold ${isHome ? "bg-linear-to-t from-black/75 via-black/60 to-transparent text-white" : "text-ink"}`}
       >
-        SURA AGENCY® 2026
+        {path === "/" ? "SURA STUDIO® 2026" : "SURA AGENCY® 2026"}
       </footer>
     </div>
   );
