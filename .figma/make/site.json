@@ -1,1 +1,14 @@
-{}
+{
+  "title": "Sura agency",
+  "description": "Showcases a creative agency’s services, portfolio, and brand expertise, helping businesses explore its work and connect for design and digital projects.",
+  "icons": {
+    "icon": "/sura-favicon.png"
+  },
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}
