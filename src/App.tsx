@@ -140,8 +140,8 @@ function Home() {
         />
       )}
       <main className="relative z-0 grid flex-1 place-items-center px-5 pb-[clamp(0.75rem,2vw,1.75rem)]">
-        <div className="grid w-full max-w-[978px] grid-cols-1 place-items-center">
-          <h1 className={`col-start-1 row-start-1 text-center font-display text-[clamp(2.15rem,calc(1.48rem+5.56vw),6.45rem)] leading-[0.9] ${showLogo ? "opacity-0" : ""}`}>
+        <div className="relative w-fit max-w-full">
+          <h1 className={`text-center font-display text-[clamp(2.15rem,calc(1.48rem+5.56vw),6.45rem)] leading-[0.9] ${showLogo ? "opacity-0" : ""}`}>
             <span style={{ fontFamily: "\"Aktiv Grotesk\"", fontWeight: 900 }} className="block">BUILT TO BE</span>
             <span style={{ fontFamily: "\"Aktiv Grotesk\"", fontWeight: 900 }} className="mt-1 block">SEEN®</span>
           </h1>
@@ -152,7 +152,7 @@ function Home() {
             height={90}
             onLoad={() => setLogoReady(true)}
             onError={() => setLogoReady(false)}
-            className={`col-start-1 row-start-1 h-auto w-full ${showLogo ? "" : "invisible"}`}
+            className={`absolute inset-0 m-auto h-auto w-full ${showLogo ? "" : "invisible"}`}
           />
         </div>
         {logoReady && (
