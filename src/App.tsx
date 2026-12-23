@@ -1,4 +1,4 @@
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 
 const links = [
   { label: "About", href: "/about/" },
@@ -115,6 +115,14 @@ function Header({ path }: { path: string }) {
 
 function Home() {
   const [imageFailed, setImageFailed] = useState(false);
+  const [introFinished, setIntroFinished] = useState(false);
+  const [logoReady, setLogoReady] = useState(false);
+  const showLogo = introFinished && logoReady;
+
+  useEffect(() => {
+    const timer = window.setTimeout(() => setIntroFinished(true), 5000);
+    return () => window.clearTimeout(timer);
+  }, []);
 
   return (
     <>
@@ -128,10 +136,21 @@ function Home() {
         />
       )}
       <main className="relative z-0 grid flex-1 place-items-center px-5 pb-[clamp(0.75rem,2vw,1.75rem)]">
-        <h1 className="text-center font-display text-[clamp(2.15rem,calc(1.48rem+5.56vw),6.45rem)] leading-[0.9]">
-          <span className="block font-extrabold">BUILT TO BE</span>
-          <span className="mt-1 block font-bold">SEEN®</span>
-        </h1>
+        <div className="grid w-full max-w-[978px] grid-cols-1 place-items-center">
+          <h1 className={`col-start-1 row-start-1 text-center font-display text-[clamp(2.15rem,calc(1.48rem+5.56vw),6.45rem)] leading-[0.9] ${showLogo ? "opacity-0" : ""}`}>
+            <span style={{ fontFamily: "\"Aktiv Grotesk\"", fontWeight: 900 }} className="block">BUILT TO BE</span>
+            <span style={{ fontFamily: "\"Aktiv Grotesk\"", fontWeight: 900 }} className="mt-1 block">SEEN®</span>
+          </h1>
+          <img
+            src={`${import.meta.env.BASE_URL}sura-logo.svg`}
+            alt={showLogo ? "SURA Agency" : ""}
+            width={978}
+            height={90}
+            onLoad={() => setLogoReady(true)}
+            onError={() => setLogoReady(false)}
+            className={`col-start-1 row-start-1 h-auto w-full ${showLogo ? "" : "invisible"}`}
+          />
+        </div>
       </main>
     </>
   );
@@ -193,7 +212,7 @@ export default function App() {
     >
       <Header path={path} />
       {isAbout ? <About /> : isContact ? <Contact /> : <Home />}
-      <footer
+      <footer style={{ "--figma-make-local-effect-type": "INNER_SHADOW", boxShadow: "rgba(0, 0, 0, 0.25) 0px 4px 4px 0px, rgba(0, 0, 0, 0.25) 0px 4px 4px 0px inset", fontFamily: "Geist", fontWeight: 600, lineHeight: "18px", fontSize: "12px" } as CSSProperties}
         className={`relative mt-auto px-[clamp(1.5rem,2.41vw,2rem)] pt-6 pb-4 text-center font-display text-sm leading-5 font-semibold ${isHome ? "bg-linear-to-t from-black/75 via-black/60 to-transparent text-white" : "text-ink"}`}
       >
         SURA AGENCY® 2026
