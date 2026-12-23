@@ -49,6 +49,7 @@ function Header({ path }: { path: string }) {
       <a
         href="/"
         aria-current={path === "/" ? "page" : undefined}
+        style={path === "/" ? { fontFamily: '"Aktiv Grotesk", var(--font-display)' } : undefined}
         className="inline-flex min-h-11 items-center font-display text-[clamp(1.25rem,calc(1.178rem+0.36vw),1.5rem)] leading-none font-extrabold"
       >
         {path === "/" ? "SURA STUDIO®" : "SURA AGENCY®"}
@@ -147,7 +148,7 @@ function Home() {
           </h1>
           <img
             src={`${import.meta.env.BASE_URL}sura-logo.svg`}
-            alt={showLogo ? "SURA Agency" : ""}
+            alt={showLogo ? "SURA STUDIO® / SURA AGENCY®" : ""}
             width={978}
             height={90}
             onLoad={() => setLogoReady(true)}
@@ -175,7 +176,7 @@ function Home() {
 function About() {
   return (
     <main className="mx-auto w-full max-w-[796px] space-y-4 px-[clamp(1.5rem,3.61vw,3rem)] pt-[clamp(2rem,4.82vw,4rem)] pb-16 text-[clamp(1.042rem,calc(0.982rem+0.3vw),1.25rem)] leading-[1.6]">
-      <h1 className="font-bold">SURA AGENCY® is a creative studio based in South Lombok.</h1>
+      <h1 className="font-bold">SURA STUDIO® / SURA AGENCY® is a creative studio based in South Lombok.</h1>
       <p>
         The name SURA comes from the Javanese word <em>sura</em>, associated with courage, strength,
         and spirit.
